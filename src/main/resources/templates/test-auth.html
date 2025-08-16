@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Authentication - Document Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .test-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+        }
+        .test-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .test-body {
+            padding: 2rem;
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .demo-form {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="test-container">
+                    <div class="test-header">
+                        <i class="fas fa-rocket fa-3x mb-3"></i>
+                        <h2>Quick Access Demo</h2>
+                        <p class="mb-0">Login and navigate to Document Manager instantly</p>
+                    </div>
+                    
+                    <div class="test-body">
+                        <div class="alert alert-success" role="alert">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            <strong>Quick Demo:</strong> Use the forms below for instant login with pre-filled credentials.
+                        </div>
+                        
+                        <div class="row">
+                            <!-- Demo User Quick Login -->
+                            <div class="col-md-6">
+                                <div class="demo-form">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-user me-2"></i>Demo User Login
+                                    </h5>
+                                    <form method="post" action="/login">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                        <input type="hidden" name="username" value="demo" />
+                                        <input type="hidden" name="password" value="demo123" />
+                                        
+                                        <div class="mb-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                Username: <strong>demo</strong><br>
+                                                Password: <strong>demo123</strong>
+                                            </small>
+                                        </div>
+                                        
+                                        <button type="submit" class="btn btn-primary btn-test w-100">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Login as Demo User
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            
+                            <!-- Admin User Quick Login -->
+                            <div class="col-md-6">
+                                <div class="demo-form">
+                                    <h5 class="text-success mb-3">
+                                        <i class="fas fa-user-shield me-2"></i>Admin User Login
+                                    </h5>
+                                    <form method="post" action="/login">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                        <input type="hidden" name="username" value="admin" />
+                                        <input type="hidden" name="password" value="admin123" />
+                                        
+                                        <div class="mb-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                Username: <strong>admin</strong><br>
+                                                Password: <strong>admin123</strong>
+                                            </small>
+                                        </div>
+                                        
+                                        <button type="submit" class="btn btn-success btn-test w-100">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Login as Admin User
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Test Login (still available) -->
+                        <div class="demo-form mt-3">
+                            <h5 class="text-warning mb-3">
+                                <i class="fas fa-flask me-2"></i>Test Authentication (Any Username)
+                            </h5>
+                            <form method="post" action="/test-login">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <input type="text" class="form-control" name="username" placeholder="Enter any username" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="submit" class="btn btn-warning btn-test w-100">
+                                            <i class="fas fa-vial me-2"></i>Test Login
+                                        </button>
+                                    </div>
+                                </div>
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    This bypasses normal authentication for testing purposes
+                                </small>
+                            </form>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="text-center">
+                            <h6 class="mb-3">🎯 What happens after login:</h6>
+                            <div class="row text-center">
+                                <div class="col-md-3">
+                                    <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
+                                    <small>Authentication</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <i class="fas fa-arrow-right text-primary fa-2x mb-2"></i>
+                                    <small>Redirect</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <i class="fas fa-file-alt text-info fa-2x mb-2"></i>
+                                    <small>Document Manager</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <i class="fas fa-upload text-warning fa-2x mb-2"></i>
+                                    <small>Upload & Manage</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <a href="/login" class="btn btn-outline-primary">
+                                    <i class="fas fa-shield-alt me-2"></i>Manual Login Page
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
